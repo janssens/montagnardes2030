@@ -1,0 +1,78 @@
+name: montagnardes2030
+
+services:
+  db:
+    image: mariadb:11.4
+    container_name: montagnardes2030-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MYSQL_USER: ${MYSQL_USER:-wordpress}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-wordpress}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  wordpress:
+    image: wordpress:${WP_IMAGE_TAG:-php8.2-apache}
+    container_name: montagnardes2030-wordpress
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wordpress}
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+      WORDPRESS_DEBUG: ${WORDPRESS_DEBUG:-1}
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_MEMORY_LIMIT', '256M' );
+        define( 'FS_METHOD', 'direct' );
+    volumes:
+      # Thème et contenu : montés en bind pour être modifiables depuis l'éditeur.
+      - ./wp-content:/var/www/html/wp-content
+      # Overrides PHP (notamment pour importer un backup .wpress volumineux).
+      - ./config/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+      # Core WordPress stocké en volume nommé (persistant, non pollué sur l'hôte).
+      - wordpress_core:/var/www/html
+
+  cli:
+    image: wordpress:cli-${WP_CLI_IMAGE_TAG:-php8.2}
+    container_name: montagnardes2030-cli
+    user: "33:33"
+    depends_on:
+      - db
+      - wordpress
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wordpress}
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+    volumes:
+      - ./wp-content:/var/www/html/wp-content
+      - wordpress_core:/var/www/html
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: montagnardes2030-pma
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "${PHPMYADMIN_PORT:-8081}:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 512M
+
+volumes:
+  db_data:
+  wordpress_core:

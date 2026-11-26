@@ -1,0 +1,24 @@
+# Environnement local
+.env
+
+# Sauvegardes / archives volumineuses
+*.wpress
+wp-skills-dossier.zip
+
+# Contenu généré par WordPress (pas versionné)
+wp-content/*
+!wp-content/themes
+wp-content/themes/*
+!wp-content/themes/montagnardes2030
+
+# Plugins tiers installés via l'admin ou WP-CLI
+wp-content/plugins/*
+
+# OS / éditeur
+.DS_Store
+Thumbs.db
+
+#local files
+*.zip
+logos
+modeles
