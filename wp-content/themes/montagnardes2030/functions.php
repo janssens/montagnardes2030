@@ -45,6 +45,51 @@ function montagnardes2030_setup() {
 add_action( 'after_setup_theme', 'montagnardes2030_setup' );
 
 /**
+ * Bloc dynamique « fil d'Ariane » (breadcrumb).
+ */
+function montagnardes2030_register_breadcrumb_block() {
+	register_block_type(
+		'montagnardes2030/breadcrumb',
+		array(
+			'render_callback' => 'montagnardes2030_render_breadcrumb',
+		)
+	);
+}
+add_action( 'init', 'montagnardes2030_register_breadcrumb_block' );
+
+/**
+ * Rendu du fil d'Ariane (pages uniquement, hors page d'accueil).
+ */
+function montagnardes2030_render_breadcrumb() {
+	if ( ! is_singular( 'page' ) ) {
+		return '';
+	}
+
+	$post      = get_post();
+	$ancestors = array_reverse( get_post_ancestors( $post ) );
+
+	// Breadcrumb uniquement sur les pages de 2ème niveau (avec page parente).
+	if ( empty( $ancestors ) ) {
+		return '';
+	}
+
+	$items = array();
+
+	foreach ( $ancestors as $ancestor_id ) {
+		$items[] = '<a href="' . esc_url( get_permalink( $ancestor_id ) ) . '">' . esc_html( get_the_title( $ancestor_id ) ) . '</a>';
+	}
+
+	$items[] = '<span aria-current="page">' . esc_html( get_the_title() ) . '</span>';
+
+	$list = '';
+	foreach ( $items as $item ) {
+		$list .= '<li class="montagnardes-breadcrumb__item">' . $item . '</li>';
+	}
+
+	return '<nav class="montagnardes-breadcrumb" aria-label="' . esc_attr__( 'Fil d’Ariane', 'montagnardes2030' ) . '"><ol class="montagnardes-breadcrumb__list">' . $list . '</ol></nav>';
+}
+
+/**
  * Enqueue des assets du thème.
  */
 function montagnardes2030_assets() {
@@ -66,6 +111,22 @@ function montagnardes2030_assets() {
 		get_stylesheet_uri(),
 		array( 'montagnardes2030-parent-style' ),
 		MONTAGNARDES2030_VERSION
+	);
+
+	wp_enqueue_script(
+		'montagnardes2030-header',
+		get_stylesheet_directory_uri() . '/assets/js/header-sticky.js',
+		array(),
+		MONTAGNARDES2030_VERSION,
+		true
+	);
+
+	wp_enqueue_script(
+		'montagnardes2030-back-top',
+		get_stylesheet_directory_uri() . '/assets/js/back-to-top.js',
+		array(),
+		MONTAGNARDES2030_VERSION,
+		true
 	);
 }
 add_action( 'wp_enqueue_scripts', 'montagnardes2030_assets' );

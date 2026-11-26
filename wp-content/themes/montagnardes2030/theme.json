@@ -148,11 +148,11 @@
 				"variations": {
 					"outline": {
 						"color": {
-							"background": "transparent",
-							"text": "var(--wp--preset--color--contrast)"
+							"background": "var(--wp--preset--color--contrast-2)",
+							"text": "#ffffff"
 						},
 						"border": {
-							"color": "var(--wp--preset--color--contrast)",
+							"color": "#000000",
 							"radius": "4px",
 							"style": "solid",
 							"width": "2px"
