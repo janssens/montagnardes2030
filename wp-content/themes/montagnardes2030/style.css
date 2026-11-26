@@ -1,0 +1,282 @@
+/*
+Theme Name: Montagnardes 2030
+Theme URI: https://montagnardes2030.local
+Author: Montagnardes 2030
+Author URI: https://montagnardes2030.local
+Description: Thème enfant de Twenty Twenty-Four pour le projet Montagnardes 2030. Identité « néovintage » (bleu → violet → vert) : typographies locales Delicious Handrawn et Barlow.
+Template: twentytwentyfour
+Version: 1.1.0
+Requires at least: 6.4
+Tested up to: 7.1
+Requires PHP: 8.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: montagnardes2030
+*/
+
+:root {
+	/* Palette Montagnardes 2030 (voir charte) */
+	--color-bg: #f7f3ff;
+	--color-text: #241a4f;
+	--color-link: #3a2a80;
+	--color-turquoise: #43cac1;
+	--color-jaune: #f7ec89;
+	--color-violet-clair: #cf99f4;
+	--color-violet: #8664e1;
+	--color-teal: #40aaae;
+	--space-s: 0.75rem;
+	--space-m: 1.5rem;
+	--space-l: 3rem;
+	--font-titre: "Delicious Handrawn", cursive;
+	--font-texte: "Barlow", sans-serif;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-texte);
+	color: var(--color-text);
+	line-height: 1.6;
+}
+
+a {
+	color: var(--color-link);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+	outline: 2px solid var(--color-violet);
+	outline-offset: 2px;
+}
+
+.site-header,
+.site-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-m);
+	padding: var(--space-m) var(--space-l);
+}
+
+.site-header {
+	border-bottom: 1px solid #e8e2f6;
+}
+
+.site-footer {
+	border-top: 1px solid #e8e2f6;
+}
+
+.site-title {
+	margin: 0;
+}
+
+.site-title a {
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.site-main {
+	max-width: 72rem;
+	margin: 0 auto;
+	padding: var(--space-l) var(--space-m);
+}
+
+.menu {
+	display: flex;
+	gap: var(--space-m);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.menu a {
+	text-decoration: none;
+}
+
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+.skip-link:focus {
+	clip: auto;
+	clip-path: none;
+	height: auto;
+	left: var(--space-s);
+	top: var(--space-s);
+	width: auto;
+	padding: var(--space-s) var(--space-m);
+	background: var(--color-link);
+	color: #fff;
+	text-decoration: none;
+	z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* =========================================================
+   HEADER MONTAGNARDES — fond sombre dégradé + grain léger
+   ========================================================= */
+.montagnardes-header {
+	--m-header-link: #f7f3ff;
+	position: relative;
+	background-color: #2b214a;
+	background-image: linear-gradient(135deg, #8664e1 0%, #2b214a 100%);
+}
+
+.montagnardes-header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	opacity: 0.05;
+	mix-blend-mode: soft-light;
+}
+
+.montagnardes-header > * {
+	position: relative;
+	z-index: 2;
+}
+
+.montagnardes-brand {
+	display: inline-flex;
+	align-items: center;
+	line-height: 0;
+}
+
+.montagnardes-brand img {
+	display: block;
+	width: 200px;
+	height: auto;
+}
+
+/* Navigation du header */
+.montagnardes-header .wp-block-navigation {
+	gap: 1.5rem;
+	color: var(--m-header-link);
+}
+
+.montagnardes-header .wp-block-navigation-item > a {
+	color: var(--m-header-link) !important;
+	text-decoration: none;
+	background-image: none;
+}
+
+.montagnardes-header .wp-block-navigation-item > a:hover,
+.montagnardes-header .wp-block-navigation-item > a[aria-current="page"],
+.montagnardes-header .wp-block-navigation-item.current-menu-item > a {
+	color: var(--m-header-link) !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 18 2, 40 2, 58 8 S 100 9, 118 6' fill='none' stroke='%23f7ec89' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 100% 0.42em;
+	padding-bottom: 0.25em;
+}
+
+/* Menu mobile ouvert : texte sombre sur fond clair */
+.montagnardes-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item > a {
+	color: var(--color-text) !important;
+}
+
+/* =========================================================
+   CTA GLOBAL — style « affiche » néovintage
+   ========================================================= */
+.wp-block-button {
+	line-height: 1.2;
+}
+
+.wp-block-button__link {
+	border-radius: 4px;
+	transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link {
+	box-shadow: 4px 4px 0 0 var(--color-text);
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+	transform: translate(-2px, -2px);
+	box-shadow: 6px 6px 0 0 var(--color-text);
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:active {
+	transform: translate(2px, 2px);
+	box-shadow: 2px 2px 0 0 var(--color-text);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link {
+	background: transparent;
+	box-shadow: none;
+}
+
+/* Dans le header sombre : CTA primaire (ombre lavande) et secondaire (contour clair) */
+.montagnardes-header .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+	box-shadow: 4px 4px 0 0 #cf99f4;
+}
+
+.montagnardes-header .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+	box-shadow: 6px 6px 0 0 #cf99f4;
+}
+
+.montagnardes-header .wp-block-button:not(.is-style-outline) .wp-block-button__link:active {
+	box-shadow: 2px 2px 0 0 #cf99f4;
+}
+
+.montagnardes-header .wp-block-button.is-style-outline .wp-block-button__link {
+	color: var(--m-header-link);
+	border-color: var(--m-header-link);
+	background-color: var(--wp--preset--color--contrast-2, var(--wp--preset--color--contrast, transparent));
+}
+
+.montagnardes-header .wp-block-button.is-style-outline .wp-block-button__link:hover {
+	background: #2b214a;
+	color: var(--wp--preset--color--base);
+	border-color: var(--color-jaune);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-button__link {
+		transition: none;
+	}
+
+	.wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+		transform: none;
+	}
+}
+
+/* =========================================================
+   CARTE DES PAGES — fond clair + bordure + ombre « affiche »
+   ========================================================= */
+.wp-site-blocks main.wp-block-group {
+	background-color: #faf8f2;
+	border: 2px solid var(--color-text);
+	border-radius: 4px;
+	box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+	.wp-site-blocks main.wp-block-group {
+		max-width: 1180px;
+		margin: 4rem auto !important;
+		box-shadow: 6px 6px 0 0 var(--color-text);
+	}
+}

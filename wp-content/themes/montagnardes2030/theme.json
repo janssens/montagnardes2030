@@ -1,0 +1,178 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.5/theme.json",
+	"version": 2,
+	"settings": {
+		"color": {
+			"palette": [
+				{ "color": "#f7f3ff", "name": "Base", "slug": "base" },
+				{ "color": "#ffffff", "name": "Surface", "slug": "base-2" },
+				{ "color": "#241a4f", "name": "Encre", "slug": "contrast" },
+				{ "color": "#4d3f7d", "name": "Encre secondaire", "slug": "contrast-2" },
+				{ "color": "#8a7fb8", "name": "Encre tertiaire", "slug": "contrast-3" },
+				{ "color": "#43cac1", "name": "Turquoise", "slug": "accent" },
+				{ "color": "#f7ec89", "name": "Jaune", "slug": "accent-2" },
+				{ "color": "#cf99f4", "name": "Violet clair", "slug": "accent-3" },
+				{ "color": "#40aaae", "name": "Bleu-vert", "slug": "accent-4" },
+				{ "color": "#8664e1", "name": "Violet", "slug": "accent-5" }
+			],
+			"gradients": [
+				{
+					"slug": "degrade-montagnardes",
+					"name": "Dégradé Montagnardes (bleu → violet → vert)",
+					"gradient": "linear-gradient(135deg, #40aaae 0%, #8664e1 50%, #43cac1 100%)"
+				},
+				{
+					"slug": "degrade-montagnardes-clair",
+					"name": "Dégradé Montagnardes clair",
+					"gradient": "linear-gradient(135deg, #e2f7f4 0%, #ece6fc 35%, #f0e2fb 65%, #dcf3ef 100%)"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFace": [
+						{ "fontFamily": "Barlow", "fontStyle": "normal", "fontWeight": "400", "src": [ "file:./assets/fonts/barlow/barlow-400.woff2" ] },
+						{ "fontFamily": "Barlow", "fontStyle": "normal", "fontWeight": "500", "src": [ "file:./assets/fonts/barlow/barlow-500.woff2" ] },
+						{ "fontFamily": "Barlow", "fontStyle": "normal", "fontWeight": "600", "src": [ "file:./assets/fonts/barlow/barlow-600.woff2" ] },
+						{ "fontFamily": "Barlow", "fontStyle": "normal", "fontWeight": "700", "src": [ "file:./assets/fonts/barlow/barlow-700.woff2" ] }
+					],
+					"fontFamily": "Barlow, sans-serif",
+					"name": "Barlow",
+					"slug": "body"
+				},
+				{
+					"fontFace": [
+						{ "fontFamily": "Delicious Handrawn", "fontStyle": "normal", "fontWeight": "400", "src": [ "file:./assets/fonts/delicious-handrawn/delicious-handrawn-400.woff2" ] }
+					],
+					"fontFamily": "\"Delicious Handrawn\", cursive",
+					"name": "Delicious Handrawn",
+					"slug": "heading"
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "#f7f3ff",
+			"gradient": "linear-gradient(135deg, #e2f7f4 0%, #ece6fc 35%, #f0e2fb 65%, #dcf3ef 100%)",
+			"text": "var(--wp--preset--color--contrast)"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--heading)",
+					"fontWeight": "400",
+					"lineHeight": "1.15"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "#3a2a80"
+				},
+				":hover": {
+					"typography": {
+						"textDecoration": "underline"
+					}
+				}
+			},
+			"button": {
+				"border": {
+					"color": "var(--wp--preset--color--contrast)",
+					"radius": "4px",
+					"style": "solid",
+					"width": "2px"
+				},
+				"color": {
+					"background": "var(--wp--preset--color--accent-2)",
+					"text": "var(--wp--preset--color--contrast)"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.7rem",
+						"right": "1.4rem",
+						"bottom": "0.7rem",
+						"left": "1.4rem"
+					}
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--body)",
+					"fontSize": "var(--wp--preset--font-size--medium)",
+					"fontWeight": "700",
+					"lineHeight": "1.2"
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--accent-3)",
+						"text": "var(--wp--preset--color--contrast)"
+					}
+				},
+				":active": {
+					"color": {
+						"background": "var(--wp--preset--color--contrast)",
+						"text": "var(--wp--preset--color--accent-2)"
+					}
+				},
+				":focus": {
+					"outline": {
+						"color": "var(--wp--preset--color--accent-5)",
+						"offset": "2px",
+						"width": "2px",
+						"style": "solid"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/quote": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--heading)",
+					"fontStyle": "normal",
+					"fontSize": "var(--wp--preset--font-size--large)"
+				}
+			},
+			"core/pullquote": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--heading)",
+					"fontStyle": "normal"
+				}
+			},
+			"core/navigation": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--body)",
+					"fontWeight": "600",
+					"letterSpacing": "0.01em"
+				}
+			},
+			"core/button": {
+				"variations": {
+					"outline": {
+						"color": {
+							"background": "transparent",
+							"text": "var(--wp--preset--color--contrast)"
+						},
+						"border": {
+							"color": "var(--wp--preset--color--contrast)",
+							"radius": "4px",
+							"style": "solid",
+							"width": "2px"
+						},
+						"spacing": {
+							"padding": {
+								"top": "0.7rem",
+								"right": "1.4rem",
+								"bottom": "0.7rem",
+								"left": "1.4rem"
+							}
+						}
+					}
+				}
+			}
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontWeight": "400",
+			"lineHeight": "1.55"
+		}
+	}
+}
