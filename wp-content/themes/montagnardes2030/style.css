@@ -262,21 +262,3 @@ textarea:focus-visible {
 		transform: none;
 	}
 }
-
-/* =========================================================
-   CARTE DES PAGES — fond clair + bordure + ombre « affiche »
-   ========================================================= */
-.wp-site-blocks main.wp-block-group {
-	background-color: #faf8f2;
-	border: 2px solid var(--color-text);
-	border-radius: 4px;
-	box-sizing: border-box;
-}
-
-@media (min-width: 1024px) {
-	.wp-site-blocks main.wp-block-group {
-		max-width: 1180px;
-		margin: 4rem auto !important;
-		box-shadow: 6px 6px 0 0 var(--color-text);
-	}
-}
