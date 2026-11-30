@@ -19,6 +19,23 @@
 		)
 	);
 	?>
+<!--
+                         /\          /\
+              /\        /  \   /\   /  \
+             /  \  /\  /    \ /  \ /    \
+            /    \/  \/      V    V      \
+  ______________________________________________________
+ /                                                      \
+ |  MONTAGNARDES 2030                                   |
+ |                                                      |
+ |  Theme WordPress sur mesure                          |
+ |  realise benevolement par Gaetan Janssens            |
+ |  pour le collectif Les Montagnardes 2030             |
+ |                                                      |
+ |  Novembre 2026  -  contact@plopcom.fr                |
+ |  plopcom.fr                                          |
+ \______________________________________________________/
+-->
 </footer>
 <?php wp_footer(); ?>
 </body>
