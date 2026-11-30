@@ -3,6 +3,7 @@
  * Montagnardes 2030 — configuration du thème.
  *
  * @package Montagnardes2030
+ * @license GPL-2.0-or-later
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

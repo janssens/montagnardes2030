@@ -3,6 +3,7 @@
  * Footer du thème.
  *
  * @package Montagnardes2030
+ * @license GPL-2.0-or-later
  */
 ?>
 </main>

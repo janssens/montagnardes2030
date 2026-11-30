@@ -1,6 +1,8 @@
 /**
  * Header sticky : visible au sommet de page, masqué quand on défile vers le bas,
  * réapparaît quand on défile vers le haut.
+ *
+ * @license GPL-2.0-or-later
  */
 (function () {
 	'use strict';

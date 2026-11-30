@@ -3,6 +3,7 @@
  * Modèle principal.
  *
  * @package Montagnardes2030
+ * @license GPL-2.0-or-later
  */
 
 get_header();

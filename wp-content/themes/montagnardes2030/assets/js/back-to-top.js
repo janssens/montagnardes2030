@@ -1,5 +1,7 @@
 /**
  * Bouton « remonter en haut » : visible uniquement après avoir scrollé.
+ *
+ * @license GPL-2.0-or-later
  */
 (function () {
 	'use strict';

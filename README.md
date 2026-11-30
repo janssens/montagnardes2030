@@ -62,12 +62,25 @@ docker-compose run --rm cli wp search-replace 'https://ancien-site.tld' 'http://
 
 ```
 wp-content/themes/montagnardes2030/
-├── style.css      # en-tête du thème + style de base (design tokens CSS)
+├── style.css      # en-tête du thème (dont licence) + design tokens CSS
 ├── functions.php  # configuration et enqueue des assets
-├── header.php
-├── footer.php
-└── index.php
+├── header.php / footer.php / index.php
+├── theme.json     # réglages globaux (palette, typographies)
+├── parts/         # gabarits de blocs (header, footer)
+├── templates/     # gabarits de pages
+├── assets/        # polices locales (OFL), images, JS
+├── LICENSE        # texte intégral de la GNU GPL v2
+└── readme.txt     # métadonnées, changelog et licences des ressources tierces
 ```
+
+## Licence
+
+Le thème **montagnardes2030** est distribué sous licence
+[GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html) — le texte
+intégral est dans `wp-content/themes/montagnardes2030/LICENSE`. Les polices
+embarquées (Delicious Handrawn, Barlow) sont sous licence SIL Open Font
+License 1.1 (fichiers `OFL.txt` inclus dans chaque dossier de police).
+Thème parent : Twenty Twenty-Four (GPL-2.0-or-later).
 
 ## Importer le site existant (fichier `.wpress`)
 
