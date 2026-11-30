@@ -1042,7 +1042,7 @@ textarea:focus-visible {
 .chemin-liste .personne:nth-child(even) {
   align-self: flex-end;
   /* image à droite, texte aligné à droite */
-  grid-template-columns: 1fr 96px !important;
+  /* grid-template-columns: 1fr 96px !important; */
   direction: rtl;
 }
 
